@@ -1,0 +1,38 @@
+# Entornos virtuales de Python
+.env
+.venv
+venv/
+env/
+
+# Archivos de base de datos locales
+*.db
+*.sqlite3
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de configuración de IDEs
+.vscode/
+.idea/
+
+# Reportes de pruebas y caché
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dependencias de Node.js (para las pruebas del frontend)
+frontend/node_modules/
+
+# Logs y archivos temporales
+*.log
+
+# Archivos de distribución de Python
+build/
+dist/
+*.egg-info/
+
+# Archivo duplicado en la raíz (ya existe en frontend/js/)
+login.js

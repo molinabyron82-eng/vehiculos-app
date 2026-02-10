@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Sistema de Gestión de Vehículos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #666;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: #333;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .warning {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background: #f4f4f4;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        table tr:hover {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Sistema Web de Gestión de Vehículos - Documentación</h1>
+        
+        <h2>✅ Instalación Rápida</h2>
+        <pre><code>cd backend
+pip install -r requirements.txt
+python run.py</code></pre>
+        
+        <p>Luego abre en el navegador: <code>login.html</code></p>
+        
+        <div class="success">
+            <strong>✓ Credenciales de prueba:</strong><br>
+            ADMIN: admin@example.com / admin123<br>
+            USUARIO: usuario@example.com / usuario123
+        </div>
+        
+        <h2>📁 Estructura de Carpetas</h2>
+        <h3>Backend (Python + Flask)</h3>
+        <table>
+            <tr>
+                <th>Carpeta</th>
+                <th>Descripción</th>
+                <th>Contiene</th>
+            </tr>
+            <tr>
+                <td><code>app/models/</code></td>
+                <td>Modelos ORM</td>
+                <td>Vehiculo, Usuario</td>
+            </tr>
+            <tr>
+                <td><code>app/routes/</code></td>
+                <td>Endpoints API</td>
+                <td>Login, vehículos CRUD</td>
+            </tr>
+            <tr>
+                <td><code>app/services/</code></td>
+                <td>Lógica de negocio</td>
+                <td>VehiculoService</td>
+            </tr>
+            <tr>
+                <td><code>app/schemas/</code></td>
+                <td>Validaciones</td>
+                <td>VehiculoSchema</td>
+            </tr>
+            <tr>
+                <td><code>app/utils/</code></td>
+                <td>Utilidades</td>
+                <td>Decoradores JWT</td>
+            </tr>
+            <tr>
+                <td><code>app/config/</code></td>
+                <td>Configuración</td>
+                <td>Dev, Prod configs</td>
+            </tr>
+        </table>
+        
+        <h3>Frontend (HTML + CSS + JS)</h3>
+        <table>
+            <tr>
+                <th>Archivo</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td><code>login.html</code></td>
+                <td>Página de login</td>
+            </tr>
+            <tr>
+                <td><code>pages/registro.html</code></td>
+                <td>Página de registro</td>
+            </tr>
+            <tr>
+                <td><code>pages/dashboard.html</code></td>
+                <td>Panel principal (CRUD)</td>
+            </tr>
+            <tr>
+                <td><code>js/api.js</code></td>
+                <td>Llamadas al API REST</td>
+            </tr>
+            <tr>
+                <td><code>js/auth.js</code></td>
+                <td>Lógica de autenticación</td>
+            </tr>
+            <tr>
+                <td><code>js/dashboard.js</code></td>
+                <td>Lógica del dashboard</td>
+            </tr>
+            <tr>
+                <td><code>css/styles.css</code></td>
+                <td>Estilos globales</td>
+            </tr>
+        </table>
+        
+        <h2>🔐 Roles y Permisos</h2>
+        <h3>ADMIN</h3>
+        <ul>
+            <li>✅ Crear vehículos</li>
+            <li>✅ Listar todos los vehículos</li>
+            <li>✅ Editar vehículos</li>
+            <li>✅ Eliminar vehículos</li>
+        </ul>
+        
+        <h3>USUARIO</h3>
+        <ul>
+            <li>✅ Crear vehículos</li>
+            <li>❌ No puede listar todos</li>
+            <li>❌ No puede editar</li>
+            <li>❌ No puede eliminar</li>
+        </ul>
+        
+        <h2>🔗 Endpoints del API</h2>
+        <h3>Autenticación</h3>
+        <pre><code>POST /api/auth/login
+POST /api/auth/registro</code></pre>
+        
+        <h3>Vehículos</h3>
+        <pre><code>POST   /api/vehiculos              → Crear (token requerido)
+GET    /api/vehiculos              → Listar (admin requerido)
+GET    /api/vehiculos/{id}         → Obtener por ID (token requerido)
+PUT    /api/vehiculos/{id}         → Actualizar (admin requerido)
+DELETE /api/vehiculos/{id}         → Eliminar (admin requerido)</code></pre>
+        
+        <h2>📊 Flujo de la Aplicación</h2>
+        <h3>1. Login</h3>
+        <ol>
+            <li>Usuario ingresa email y contraseña</li>
+            <li>Frontend valida datos</li>
+            <li>Llama a API: POST /api/auth/login</li>
+            <li>Backend verifica credenciales</li>
+            <li>Retorna JWT y datos del usuario</li>
+            <li>Frontend guarda JWT en localStorage</li>
+            <li>Redirige a dashboard según rol</li>
+        </ol>
+        
+        <h3>2. Crear Vehículo</h3>
+        <ol>
+            <li>Usuario hace clic en "Crear Vehículo"</li>
+            <li>Se abre modal con formulario</li>
+            <li>Usuario llena datos y envía</li>
+            <li>Frontend valida datos</li>
+            <li>Llama a API: POST /api/vehiculos con JWT</li>
+            <li>Backend valida y crea en BD</li>
+            <li>Retorna vehículo creado</li>
+            <li>Frontend actualiza tabla</li>
+        </ol>
+        
+        <h2>🛠️ Archivos Clave</h2>
+        <h3>Backend</h3>
+        <ul>
+            <li><code>run.py</code> → Punto de entrada principal</li>
+            <li><code>app/__init__.py</code> → Configuración de Flask</li>
+            <li><code>app/models/vehiculo.py</code> → Modelo de datos</li>
+            <li><code>app/routes/vehiculos.py</code> → Endpoints CRUD</li>
+            <li><code>app/services/vehiculo_service.py</code> → Lógica de negocio</li>
+        </ul>
+        
+        <h3>Frontend</h3>
+        <ul>
+            <li><code>login.html</code> → Página de inicio</li>
+            <li><code>pages/dashboard.html</code> → Panel principal</li>
+            <li><code>js/api.js</code> → Comunicación con API</li>
+            <li><code>css/styles.css</code> → Estilos</li>
+        </ul>
+        
+        <h2>🚀 Próximos Pasos</h2>
+        <ol>
+            <li>Lee INSTALACION.md para instrucciones detalladas</li>
+            <li>Lee ESTRUCTURA.md para entender la organización</li>
+            <li>Lee README.md para información adicional</li>
+            <li>Inspecciona el código comentado en cada archivo</li>
+            <li>Modifica según tus necesidades</li>
+        </ol>
+        
+        <div class="warning">
+            <strong>⚠️ Nota:</strong> Este es un proyecto de ejemplo. Para producción:
+            <ul>
+                <li>Usa variables de entorno para secretos</li>
+                <li>Implementa HTTPS</li>
+                <li>Usa una BD real (PostgreSQL, MySQL)</li>
+                <li>Agrega tests más completos</li>
+                <li>Deploya en un servidor profesional</li>
+            </ul>
+        </div>
+        
+        <a href="login.html" class="btn">Ir al Login →</a>
+    </div>
+</body>
+</html>

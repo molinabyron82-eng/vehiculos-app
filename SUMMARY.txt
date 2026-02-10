@@ -1,0 +1,223 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║        🚗 SISTEMA WEB DE GESTIÓN DE VEHÍCULOS - ESTRUCTURA COMPLETA         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📂 CARPETA RAÍZ: C:\Users\byron\Documents\Vehiculos-app\
+
+┌─ 📁 BACKEND (API REST - Python + Flask)
+│
+├─ app/
+│  ├─ __init__.py ⭐ (Inicialización de Flask + funciones create_app)
+│  │
+│  ├─ 📁 models/          ← MODELOS (Entidades de BD)
+│  │  ├─ __init__.py
+│  │  ├─ vehiculo.py      (Clase Vehiculo)
+│  │  └─ usuario.py       (Clase Usuario)
+│  │
+│  ├─ 📁 routes/          ← ENDPOINTS (API REST)
+│  │  ├─ __init__.py
+│  │  ├─ auth.py          (POST /login, POST /registro)
+│  │  └─ vehiculos.py     (CRUD: POST, GET, PUT, DELETE)
+│  │
+│  ├─ 📁 services/        ← LÓGICA DE NEGOCIO
+│  │  ├─ __init__.py
+│  │  └─ vehiculo_service.py
+│  │
+│  ├─ 📁 schemas/         ← VALIDACIONES
+│  │  ├─ __init__.py
+│  │  └─ vehiculo_schema.py
+│  │
+│  ├─ 📁 utils/           ← UTILIDADES
+│  │  ├─ __init__.py
+│  │  └─ decorators.py    (@token_requerido, @admin_requerido)
+│  │
+│  ├─ 📁 config/          ← CONFIGURACIÓN
+│  │  ├─ __init__.py
+│  │  └─ config.py        (DevelopmentConfig, ProductionConfig)
+│  │
+│  └─ 📁 middleware/      ← MIDDLEWARE
+│     └─ __init__.py
+│
+├─ 📁 migrations/         ← Migraciones de BD (Alembic)
+├─ 📁 tests/              ← Tests unitarios
+├─ run.py ⭐             (Ejecutar con: python run.py)
+├─ requirements.txt       (Instalar con: pip install -r requirements.txt)
+└─ .env.example           (Copiar a .env y configurar)
+
+┌─ 📁 FRONTEND (Interfaz Web - HTML + CSS + JS)
+│
+├─ login.html ⭐          (Página de login - PUNTO DE ENTRADA)
+├─ index.html             (Página de inicio)
+├─ docs.html              (Documentación dentro del navegador)
+│
+├─ 📁 pages/              ← Páginas secundarias
+│  ├─ registro.html       (Formulario de registro)
+│  └─ dashboard.html      (Panel principal - CRUD de vehículos)
+│
+├─ 📁 css/
+│  └─ styles.css          (Estilos globales CSS)
+│
+└─ 📁 js/                 ← JavaScript
+   ├─ api.js              (Funciones de llamadas al API REST)
+   ├─ auth.js             (Lógica de login/logout/roles)
+   └─ dashboard.js        (Lógica del CRUD de vehículos)
+
+┌─ 📋 DOCUMENTACIÓN Y CONFIGURACIÓN
+│
+├─ README.md              (Información general + rutas)
+├─ INSTALACION.md         (Guía paso a paso para instalar)
+├─ ESTRUCTURA.md          (Explicación detallada de la estructura)
+├─ SUMMARY.txt            (Este archivo)
+├─ .gitignore             (Archivos a ignorar en git)
+└─ .env.example           (Variables de entorno de ejemplo)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 TABLA DE ARCHIVOS Y SU PROPÓSITO
+
+╭─────────────────────┬─────────────────────┬──────────────────────────────────╮
+│      ARCHIVO        │      UBICACIÓN      │          QUÉ CONTIENE            │
+├─────────────────────┼─────────────────────┼──────────────────────────────────┤
+│ vehiculo.py         │ app/models/         │ Clase Vehiculo (ORM)             │
+│ usuario.py          │ app/models/         │ Clase Usuario (ORM)              │
+│ auth.py             │ app/routes/         │ Endpoints de login/registro      │
+│ vehiculos.py        │ app/routes/         │ Endpoints CRUD (POST,GET,PUT,DEL)│
+│ vehiculo_service.py │ app/services/       │ Lógica CRUD (crear, obtener...)  │
+│ vehiculo_schema.py  │ app/schemas/        │ Validación de datos              │
+│ decorators.py       │ app/utils/          │ Decoradores JWT (@token, @admin) │
+│ config.py           │ app/config/         │ Configuración BD (dev/prod)      │
+│ run.py              │ backend/            │ Ejecutar app: python run.py      │
+│ requirements.txt    │ backend/            │ Dependencias: pip install -r ... │
+│ .env.example        │ backend/            │ Ejemplo de variables de entorno  │
+├─────────────────────┼─────────────────────┼──────────────────────────────────┤
+│ login.html          │ frontend/           │ Formulario de login              │
+│ pages/registro.html │ frontend/pages/     │ Formulario de registro           │
+│ pages/dashboard.html│ frontend/pages/     │ Panel principal (tabla/grid)     │
+│ css/styles.css      │ frontend/css/       │ Estilos CSS globales             │
+│ js/api.js           │ frontend/js/        │ Funciones para llamar API        │
+│ js/auth.js          │ frontend/js/        │ Lógica de autenticación          │
+│ js/dashboard.js     │ frontend/js/        │ Lógica del CRUD de vehículos     │
+├─────────────────────┼─────────────────────┼──────────────────────────────────┤
+│ README.md           │ raíz                │ Información general              │
+│ INSTALACION.md      │ raíz                │ Guía de instalación              │
+│ ESTRUCTURA.md       │ raíz                │ Explicación de estructura        │
+│ SUMMARY.txt         │ raíz                │ Este archivo                     │
+│ .gitignore          │ raíz                │ Archivos a ignorar en git        │
+╰─────────────────────┴─────────────────────┴──────────────────────────────────╯
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 INSTRUCCIONES RÁPIDAS
+
+1️⃣ INSTALAR BACKEND:
+   cd backend
+   pip install -r requirements.txt
+
+2️⃣ EJECUTAR BACKEND:
+   python run.py
+   → API disponible en: http://localhost:5000
+   → Swagger en: http://localhost:5000/apidocs
+
+3️⃣ ABRIR FRONTEND:
+   Abre en el navegador: login.html
+   → O usa: http://localhost:8000/login.html (si usas python -m http.server)
+
+4️⃣ CREDENCIALES DE PRUEBA:
+   ADMIN: admin@example.com / admin123
+   USUARIO: usuario@example.com / usuario123
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔐 ¿DÓNDE VA CADA CÓDIGO?
+
+┌──────────────────────────────────────┬────────────────────┬──────────────────┐
+│            QUÉ ES               │        DÓNDE        │      ARCHIVO       │
+├──────────────────────────────────────┼────────────────────┼──────────────────┤
+│ Modelo Vehiculo (BD)            │ Backend → Models   │ models/vehiculo.py │
+│ Modelo Usuario (BD)             │ Backend → Models   │ models/usuario.py  │
+│ Endpoint POST /vehiculos        │ Backend → Routes   │ routes/vehiculos.py│
+│ Endpoint GET /vehiculos         │ Backend → Routes   │ routes/vehiculos.py│
+│ Endpoint PUT /vehiculos/{id}    │ Backend → Routes   │ routes/vehiculos.py│
+│ Endpoint DELETE /vehiculos/{id} │ Backend → Routes   │ routes/vehiculos.py│
+│ Lógica de crear vehículo        │ Backend → Service  │ services/...py     │
+│ Validación de vehículo          │ Backend → Schema   │ schemas/...py      │
+│ Decorador @admin_requerido      │ Backend → Utils    │ utils/decorators.py│
+│ Configuración JWT y BD          │ Backend → Config   │ config/config.py   │
+├──────────────────────────────────────┼────────────────────┼──────────────────┤
+│ Formulario de login             │ Frontend → HTML    │ login.html         │
+│ Formulario de registro          │ Frontend → HTML    │ pages/registro.html│
+│ Dashboard con tabla/grid        │ Frontend → HTML    │ pages/dashboard.html
+│ Llamadas al API                 │ Frontend → JS      │ js/api.js          │
+│ Lógica de login/logout/roles    │ Frontend → JS      │ js/auth.js         │
+│ Lógica del CRUD                 │ Frontend → JS      │ js/dashboard.js    │
+│ Estilos CSS                     │ Frontend → CSS     │ css/styles.css     │
+└──────────────────────────────────────┴────────────────────┴──────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 ROLES Y PERMISOS
+
+┌──────────────────┬────────────────────────────────────────────────────────┐
+│      ROLE        │                 PERMISOS                               │
+├──────────────────┼────────────────────────────────────────────────────────┤
+│ ADMIN            │ ✅ Crear vehículos                                     │
+│                  │ ✅ Listar todos los vehículos                          │
+│                  │ ✅ Ver detalles de vehículos                           │
+│                  │ ✅ Editar vehículos                                    │
+│                  │ ✅ Eliminar vehículos                                  │
+├──────────────────┼────────────────────────────────────────────────────────┤
+│ USUARIO          │ ✅ Crear vehículos propios                             │
+│                  │ ❌ No puede listar todos los vehículos                 │
+│                  │ ❌ No puede editar vehículos                           │
+│                  │ ❌ No puede eliminar vehículos                         │
+└──────────────────┴────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔗 ENDPOINTS DEL API
+
+┌──────────┬──────────────────────┬───────────────────────────────────────────┐
+│ MÉTODO   │ ENDPOINT             │ DESCRIPCIÓN                               │
+├──────────┼──────────────────────┼───────────────────────────────────────────┤
+│ POST     │ /api/auth/login      │ Login de usuario                          │
+│ POST     │ /api/auth/registro   │ Registro de nuevo usuario                 │
+├──────────┼──────────────────────┼───────────────────────────────────────────┤
+│ POST     │ /api/vehiculos       │ Crear vehículo (token requerido)          │
+│ GET      │ /api/vehiculos       │ Listar todos (ADMIN only)                 │
+│ GET      │ /api/vehiculos/{id}  │ Obtener por ID (token requerido)          │
+│ PUT      │ /api/vehiculos/{id}  │ Actualizar (ADMIN only)                   │
+│ DELETE   │ /api/vehiculos/{id}  │ Eliminar (ADMIN only)                     │
+└──────────┴──────────────────────┴───────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PROYECTO COMPLETAMENTE ESTRUCTURADO
+
+✨ INCLUYE:
+  ✓ Backend Flask completo con autenticación JWT
+  ✓ Frontend HTML/CSS/JS funcional
+  ✓ Modelos ORM (Vehiculo, Usuario)
+  ✓ Endpoints CRUD protegidos
+  ✓ Control de roles (ADMIN/USUARIO)
+  ✓ Validaciones en frontend y backend
+  ✓ BD SQLite lista para desarrollo
+  ✓ Swagger/API docs integrado
+  ✓ CORS configurado
+  ✓ Documentación completa
+
+📖 RECURSOS INCLUIDOS:
+  • README.md → Información general
+  • INSTALACION.md → Paso a paso
+  • ESTRUCTURA.md → Explicación detallada
+  • SUMMARY.txt → Este resumen
+  • Código comentado en cada archivo
+  • HTML con información interactiva (docs.html)
+
+🎯 PRÓXIMO PASO:
+  1. Lee INSTALACION.md
+  2. Ejecuta: cd backend && pip install -r requirements.txt
+  3. Ejecuta: python run.py
+  4. Abre: login.html en el navegador
+  5. ¡Listo! 🎉
+
+═══════════════════════════════════════════════════════════════════════════════

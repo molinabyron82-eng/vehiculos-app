@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Vehículos - Gestión de Vehículos</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body class="dashboard-page">
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>Gestión de Vehículos</h1>
+            </div>
+            <div class="navbar-menu">
+                <span id="userInfo">Usuario</span>
+                <button id="logoutBtn" class="btn btn-danger">Cerrar Sesión</button>
+            </div>
+        </nav>
+        
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h2>Panel de Control</h2>
+                <button id="crearVehiculoBtn" class="btn btn-success">+ Crear Vehículo</button>
+            </div>
+            
+            <!-- Tabla de Vehículos (Solo para ADMIN) -->
+            <div id="adminPanel" class="admin-panel" style="display: none;">
+                <h3>Vehículos Registrados</h3>
+                <table id="vehiculosTable" class="tabla-vehiculos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Placa</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Color</th>
+                            <th>Estado</th>
+                            <th>Fecha Creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiculosBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Panel de Usuario -->
+            <div id="usuarioPanel" class="usuario-panel">
+                <h3>Mis Vehículos Creados</h3>
+                <div id="misVehiculos" class="vehiculos-grid">
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal para Crear/Editar Vehículo -->
+    <div id="vehiculoModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Crear Vehículo</h2>
+            <form id="vehiculoForm">
+                <div class="form-group">
+                    <label for="placa">Placa:</label>
+                    <input type="text" id="placa" name="placa" required>
+                    <span class="error" id="placaError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="marca">Marca:</label>
+                    <input type="text" id="marca" name="marca" required>
+                    <span class="error" id="marcaError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modelo">Modelo:</label>
+                    <input type="text" id="modelo" name="modelo" required>
+                    <span class="error" id="modeloError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="color">Color:</label>
+                    <input type="text" id="color" name="color" required>
+                    <span class="error" id="colorError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="estado">Estado:</label>
+                    <select id="estado" name="estado">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../../js/api.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/dashboard.js"></script>
+</body>
+</html>
